@@ -5,6 +5,7 @@ namespace Claw {
   void set(int state);
   void toggle();
   int get();
+  void update();
 }
 
 #endif

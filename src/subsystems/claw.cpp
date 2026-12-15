@@ -2,10 +2,13 @@
 #include "main.h"
 #include "devices.h"
 #include "globals.h"
+#include "pros/device.hpp"
 #include "pros/rtos.hpp"
 
 namespace Claw{
   int claw_state = OFF;
+  bool detect = false;
+  int store;
   // toggle claw 
   void toggle(){
     //reverse current state 
@@ -21,15 +24,13 @@ namespace Claw{
     if(state == FWD){
       claw_state = FWD;
       // set motor velocity
-      claw_motor.move_velocity(100);
-      pros::delay(500);
-      claw_motor.move_velocity(1);
+      claw_motor.move_velocity(150);
+      pros::delay(1000);
+      claw_motor.move_velocity(0);
     } else if (state == REV){
       claw_state = REV;
       // set motor velocity
-      claw_motor.move_velocity(-100);
-      pros::delay(500);
-      claw_motor.move_velocity(-1);
+      claw_motor.move_velocity(-150);
     } else{
       claw_state = OFF;
       // set motor velocity
@@ -39,4 +40,15 @@ namespace Claw{
   int get(){
     return claw_state;
   }
+  void update(){
+    // pros::delay(10);
+    // while(detect){
+    //   if(abs(claw_motor.get_actual_velocity())<=10){
+    //     pros::delay(300);
+    //     claw_motor.move_velocity(0);
+    //     detect = false;
+    //   }
+    // }
+  }
 }
+

@@ -23,8 +23,8 @@ void screen() {
 			lemlib::Pose pose = chassis.getPose();
 			printf("X: %f, Y: %f, Theta: %f\n", pose.x, pose.y, pose.theta);
 			pros::lcd::print(1, "X: %f, Y: %f, Theta: %f\n", pose.x, pose.y, pose.theta);
-			pros::lcd::print(3, "r1motor:%d",Lift::get());
-			pros::lcd::print (5, "lmotor:%f",lift_motor.get_position());
+			pros::lcd::print(3, "currDraw:%d",claw_motor.get_current_draw());
+			pros::lcd::print (5, "vel:%f",claw_motor.get_actual_velocity());
 			//pros::lcd::print (7, "imotor:%d",intake_motor.get_position());
 			pros::delay(100);
 		}

@@ -30,8 +30,6 @@ namespace Arm{
       Hood::set(EXTENDED);
     }
   }
-
-
   void set_state(int state, int vel){
     target_state = state;
     target_pos = arm_state_values[state];
