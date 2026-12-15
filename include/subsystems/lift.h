@@ -4,8 +4,7 @@
 namespace Lift {
   void set(int state);
   void toggle();
-  bool get();
-  void extend(int state);
+  int get();
 }
 
 #endif

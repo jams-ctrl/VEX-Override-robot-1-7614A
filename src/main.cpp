@@ -20,7 +20,6 @@ void opcontrol(){
   // printf("\n");
   int game_time = 0;
   pros::Task screen_task(screen);
-  bar_motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
   while(true){
     //Arm::arm_pid();
     //Intake::update_intake();
@@ -40,26 +39,45 @@ void opcontrol(){
       }
     }
 
-    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)){
-      // toggle the 2 bar state from front to back
-      Bar::toggle();
-    } 
+    // if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)){
+    //   // toggle the 2 bar state from front to back
+    //   Bar::toggle();
+    // } 
     // if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)){ //if we detect a new press of R2
     //   // toggle the 2 bar state from 
     //   Bar::scoreToggle();
     // }
 
-    if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)){
-      Lift::extend(EXT);
+    if(master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)){
+      Lift::set(EXT);
+    } else if(!master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)){
+      Lift::set(HOLD);
     }
-     if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)){
-      Lift::extend(OFF);
+    if(master.get_digital(pros::E_CONTROLLER_DIGITAL_R2)){
+      Lift::set(OFF);
+    } else if(!master.get_digital(pros::E_CONTROLLER_DIGITAL_R1)){
+      Lift::set(HOLD);
     }
-     if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)){
-      Lift::extend(6);
+    if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)){
+      Lift::set(HOLD);
     }
     if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_RIGHT)){
       Bar::stop();
+    }
+    // if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)){
+    //   Claw::toggle();
+    // }
+    // if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)){
+    //   Claw::toggle();
+    // }
+    if (master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)){
+      Claw::toggle();
+    } else if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)){ 
+      if(Claw::get() == REV){ 
+        Claw::set(OFF); 
+      }else{ 
+        Claw::set(REV); 
+      }
     }
     // } else if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_LEFT)){
     //   Lift::set(ONE);
@@ -70,9 +88,6 @@ void opcontrol(){
     //   Lift::set(TWO);
     // }
 
-    if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_UP)){
-      Claw::toggle();
-    }
     
     // if(master.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)){
     //   Arm::score(50);

@@ -2,9 +2,9 @@
 #define __CLAW_H__
 
 namespace Claw {
-  void set(bool state);
+  void set(int state);
   void toggle();
-  bool get();
+  int get();
 }
 
 #endif

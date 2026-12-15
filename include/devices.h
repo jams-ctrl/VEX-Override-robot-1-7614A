@@ -13,14 +13,16 @@ extern pros::Motor arm_motor;
 extern pros::Motor lift_motor;
 extern pros::Motor lift_motor_2;
 extern pros::Motor bar_motor;
+extern pros::Motor claw_motor;
 extern pros::MotorGroup left_motors;
 extern pros::MotorGroup right_motors;
+
 
 extern pros::adi::DigitalOut matchloader;
 extern pros::adi::DigitalOut wing;
 extern pros::adi::DigitalOut hood;
 extern pros::adi::DigitalOut double_park;
-extern pros::adi::DigitalOut claw;
+
 
 extern pros::Optical park_sensor;
 extern pros::Optical matchloader_sensor;

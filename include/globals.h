@@ -18,9 +18,8 @@
 
 //cascade states 
 #define OFF 0
-#define ONE 1
-#define TWO 2
-#define EXT 3
+#define HOLD 1
+#define EXT 2
 
 //piston states
 #define RETRACTED 0

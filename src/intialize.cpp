@@ -11,6 +11,9 @@ void initialize(){
   setvbuf(stdout, NULL, _IONBF, 0);
   printf("\n");
   chassis.calibrate(true);
+  // set cascade motor break types 
+  lift_motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+  lift_motor_2.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 }
 void on_auton_route_cycle(){
   // if last option

@@ -17,47 +17,21 @@ namespace Lift{
   }
   void set(int state){
     lift_state = state;
-    extend(state);
-  }
-  bool get(){
-    return lift_state;
-  }
-  
-  void extend(int state){
-    // if cascade up
-    lift_state=state;
     if (state == OFF){
       // goes down
-      // lift_motor.move_velocity(200);
-      // lift_motor_2.move_velocity(200);
-      lift_motor.move(127);
-      lift_motor_2.move(127);
+      lift_motor.move_velocity(200);
+      lift_motor_2.move_velocity(200);
     } else if (state == EXT){
       // goes up
-      // lift_motor.move_velocity(-200);
-      // lift_motor_2.move_velocity(-200);
-      lift_motor.move(-127);
-      lift_motor_2.move(-127);
-      // Func::spinUntilResist(-1,lift_motor, 100);
-      // Func::spinUntilResist(-1,lift_motor_2, 100);
-    } else if (state == 6){
-      // goes up
-      lift_motor.move_velocity(0);
-      lift_motor_2.move_velocity(0);
-      // Func::spinUntilResist(-1,lift_motor, 100);
-      // Func::spinUntilResist(-1,lift_motor_2, 100);
-    } 
-    else if (state == ONE){
-      // down
-      lift_motor.move_relative(-100, 100);  
-      // up
-      Func::spinUntilResist(1,lift_motor, 100);
-    } else if (state == TWO){
-      // down
-      lift_motor.move_relative(-200, 100);  
-      // up
-      Func::spinUntilResist(1,lift_motor, 100);
+      lift_motor.move_velocity(-200);
+      lift_motor_2.move_velocity(-200);
+    } else if (state == HOLD){
+      lift_motor_2.brake();
+      lift_motor.brake();
     }
+  }
+  int get(){
+    return lift_state;
   }
 }
 // lift_motor.tare_position();

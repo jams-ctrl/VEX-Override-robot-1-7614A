@@ -15,10 +15,7 @@
 #include "./auton/sawp.h"
 #include "./auton/skills.h"
 
-
-
 void screen() {
-	
 	// loop forever
 	while (true) {
 		// if(chassis.isInMotion()){
@@ -26,7 +23,7 @@ void screen() {
 			lemlib::Pose pose = chassis.getPose();
 			printf("X: %f, Y: %f, Theta: %f\n", pose.x, pose.y, pose.theta);
 			pros::lcd::print(1, "X: %f, Y: %f, Theta: %f\n", pose.x, pose.y, pose.theta);
-			pros::lcd::print(3, "bmotor:%f",bar_motor.get_position());
+			pros::lcd::print(3, "r1motor:%d",Lift::get());
 			pros::lcd::print (5, "lmotor:%f",lift_motor.get_position());
 			//pros::lcd::print (7, "imotor:%d",intake_motor.get_position());
 			pros::delay(100);

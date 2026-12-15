@@ -1,14 +1,16 @@
 #include "main.h"
 #include "lemlib/api.hpp"
+#include "pros/abstract_motor.hpp"
 
 // defines ports, with negative value if reversed
 #define INTAKE_MOTOR 11
-#define ARM_MOTOR -1
-#define LIFT_MOTOR 5 // 11W motoro
-#define LIFT_MOTOR_2 -6 // 5.5W
+#define ARM_MOTOR -18
+#define LIFT_MOTOR 5 // 11W Motor
+#define LIFT_MOTOR_2 -11 // 11W Motor - HAS WIRING ISSUE
 #define BAR_MOTOR 20 // change later
+#define CLAW_MOTOR 4
 
-// define drivetrain motors 
+// define drivetrain motors - WHEN VIEWED FROM BEHIND
 #define LEFT_FRONT_MOTOR - 9
 #define LEFT_BACK_MOTOR  -8
 #define LEFT_TOP_BACK_MOTOR  -10
@@ -19,11 +21,12 @@
 
 // pistons 'A' = 1
 #define MATCHLOADER 3
-#define WING 2
+#define WING 8
 #define HOOD 4
 #define DOUBLEPARK 5
-#define CLAW 1  // change later
+//#define CLAW 'B'  // change later
 
+// define sensors
 #define INERTIAL 16
 #define MATCHLOADER_SENSOR 13
 #define HORIZONTAL_WHEEL 14
@@ -38,19 +41,19 @@ pros::Controller master (pros::E_CONTROLLER_MASTER);
 
 //motors
 
-pros::MotorGroup left_motors ({LEFT_FRONT_MOTOR, LEFT_BACK_MOTOR, LEFT_TOP_BACK_MOTOR}, pros::MotorGear::blue);
-pros::MotorGroup right_motors ({RIGHT_FRONT_MOTOR, RIGHT_BACK_MOTOR, RIGHT_TOP_BACK_MOTOR}, pros::MotorGear::blue);
+pros::MotorGroup left_motors ({LEFT_FRONT_MOTOR, LEFT_BACK_MOTOR}, pros::MotorGear::blue);
+pros::MotorGroup right_motors ({RIGHT_FRONT_MOTOR, RIGHT_BACK_MOTOR}, pros::MotorGear::blue);
 pros::Motor intake_motor (INTAKE_MOTOR, pros::MotorGear::blue);
 pros::Motor arm_motor (ARM_MOTOR, pros::MotorGear::red);
 pros::Motor lift_motor (LIFT_MOTOR, pros::MotorGear::green);
 pros::Motor lift_motor_2 (LIFT_MOTOR_2, pros::MotorGear::green);
 pros::Motor bar_motor (BAR_MOTOR, pros::MotorGear::red); // change
+pros::Motor claw_motor (CLAW_MOTOR, pros::MotorGear::green); // change
 
 
 //pistons
 pros::adi::DigitalOut matchloader (MATCHLOADER);
 //pros::adi::DigitalOut lift (LIFT);
-pros::adi::DigitalOut claw (CLAW);
 pros::adi::DigitalOut wing (WING);
 pros::adi::DigitalOut hood (HOOD);
 pros::adi::DigitalOut double_park(DOUBLEPARK);
@@ -119,7 +122,7 @@ lemlib::ControllerSettings arm_controller(1,
 // lemlib::TrackingWheel right_side_imes (&right_motors, lemlib::Omniwheel::NEW_325, 5.8525, 450);
 // lemlib::OdomSensors sensors (&left_side_imes, &right_side_imes, nullptr, nullptr, &inertial);
 
-lemlib::TrackingWheel vertical_pod (&vertical_wheel, lemlib::Omniwheel::NEW_2, 0.5625, -1);
+lemlib::TrackingWheel vertical_pod (&vertical_wheel, lemlib::Omniwheel::NEW_2, 0.5625); // switch gear ratio to -1 to reverse
 lemlib::TrackingWheel horizontal_pod(&horizontal_wheel, lemlib::Omniwheel::NEW_2, -3.5);
 // define sensor group, nullptr if no sensor, & to dereference pointer
 lemlib::OdomSensors sensors (&vertical_pod, nullptr, &horizontal_pod, nullptr, &inertial);

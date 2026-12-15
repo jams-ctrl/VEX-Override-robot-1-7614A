@@ -6,7 +6,7 @@
 #include <cstdio>
 
 namespace Bar{
-  int bar_state = BCK;
+  int bar_state = FNT;
 
   void toggle(){
     if (bar_state == BCK){

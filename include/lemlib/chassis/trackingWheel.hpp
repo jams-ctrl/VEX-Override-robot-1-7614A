@@ -33,7 +33,7 @@ class TrackingWheel {
          *
          * @param encoder the optical shaft encoder to use
          * @param wheelDiameter the diameter of the wheel
-         * @param distance distance between the tracking wheel and the center of rotation in inches
+         * @param distance distance between the tracking wheel and the center of rotation in inches 
          * @param gearRatio gear ratio of the tracking wheel, defaults to 1
          *
          * @b Example
