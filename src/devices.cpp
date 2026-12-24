@@ -2,11 +2,15 @@
 #include "lemlib/api.hpp"
 #include "pros/abstract_motor.hpp"
 
+/* ISSUES
+p5
+p7
+*/
 // defines ports, with negative value if reversed
 #define INTAKE_MOTOR 11
 #define ARM_MOTOR -18
 #define LIFT_MOTOR 5 // 11W Motor
-#define LIFT_MOTOR_2 -11 // 11W Motor - HAS WIRING ISSUE
+#define LIFT_MOTOR_2 -1 // 11W Motor - HAS WIRING ISSUE
 #define BAR_MOTOR 20 // change later
 #define CLAW_MOTOR 4
 
@@ -16,7 +20,7 @@
 #define LEFT_TOP_BACK_MOTOR  -10
 
 #define RIGHT_FRONT_MOTOR  2
-#define RIGHT_BACK_MOTOR 1 
+#define RIGHT_BACK_MOTOR 4
 #define RIGHT_TOP_BACK_MOTOR 3
 
 // pistons 'A' = 1
@@ -30,9 +34,9 @@
 #define INERTIAL 16
 #define MATCHLOADER_SENSOR 13
 #define HORIZONTAL_WHEEL 14
-#define ARM_SENSOR 16
+#define ARM_SENSOR 99
 #define AI_SENSOR 2
-#define VERTICAL_WHEEL 11
+#define VERTICAL_WHEEL 3
 #define DISTANCE 7
 
 //sensors: colour sensor, inertial sensor, auton selector?
@@ -125,7 +129,8 @@ lemlib::ControllerSettings arm_controller(1,
 lemlib::TrackingWheel vertical_pod (&vertical_wheel, lemlib::Omniwheel::NEW_2, 0.5625); // switch gear ratio to -1 to reverse
 lemlib::TrackingWheel horizontal_pod(&horizontal_wheel, lemlib::Omniwheel::NEW_2, -3.5);
 // define sensor group, nullptr if no sensor, & to dereference pointer
-lemlib::OdomSensors sensors (&vertical_pod, nullptr, &horizontal_pod, nullptr, &inertial);
+//&horizontal_pod
+lemlib::OdomSensors sensors (&vertical_pod, nullptr, nullptr, nullptr, &inertial);
 
 // define the chassis
 lemlib::Chassis chassis (drivetrain, lateral_controller, angular_controller, sensors, &throttle_curve, &turn_curve);

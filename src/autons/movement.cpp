@@ -13,9 +13,9 @@
 namespace Autonomous{
   //TODO: set params to optional, negative distance?
   void moveRelative(int dist, int timeout, lemlib::MoveToPointParams params) {
-    int theta = 90 - chassis.getPose().theta;
-    int x = chassis.getPose().x + dist * cos(theta * (M_PI / 180.0));
-    int y = chassis.getPose().y + dist * sin(theta * (M_PI / 180.0));
+    float theta = 90 - chassis.getPose().theta;
+    float x = chassis.getPose().x + dist * cos(theta * (M_PI / 180.0));
+    float y = chassis.getPose().y + dist * sin(theta * (M_PI / 180.0));
 
     chassis.moveToPoint(x, y, timeout, params);
   }

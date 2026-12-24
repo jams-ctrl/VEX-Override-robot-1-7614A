@@ -16,7 +16,7 @@ void left_side(){
   chassis.setPose(0, 0, 0);
   Intake::toggle();
   Lift::toggle();
-  // ------------------------------all relative to bot------------------------------ \\
+  // ------------------------------all relative to bot------------------------------ 
   chassis.moveToPoint(-8, 30, 1000);
   // wait until chassis has moved certain distange
   chassis.waitUntil(24);
