@@ -125,8 +125,11 @@ lemlib::ControllerSettings arm_controller(1,
 // lemlib::TrackingWheel left_side_imes (&left_motors, lemlib::Omniwheel::NEW_325, -5.8525, 450);
 // lemlib::TrackingWheel right_side_imes (&right_motors, lemlib::Omniwheel::NEW_325, 5.8525, 450);
 // lemlib::OdomSensors sensors (&left_side_imes, &right_side_imes, nullptr, nullptr, &inertial);
-
-lemlib::TrackingWheel vertical_pod (&vertical_wheel, lemlib::Omniwheel::NEW_2, 0.5625); // switch gear ratio to -1 to reverse
+/*https://www.youtube.com/watch?v=NXcamaqI6t4&t=322s
+5/16 offset or 0.3125
+forward and right are positive, while backward and left are negative.
+*/
+lemlib::TrackingWheel vertical_pod (&vertical_wheel, lemlib::Omniwheel::NEW_2, 0.3125,-1); // switch gear ratio to -1 to reverse
 lemlib::TrackingWheel horizontal_pod(&horizontal_wheel, lemlib::Omniwheel::NEW_2, -3.5);
 // define sensor group, nullptr if no sensor, & to dereference pointer
 //&horizontal_pod

@@ -4,7 +4,7 @@
 #include "initialize.h"
 #include "subsystems/claw.h"
 
-int routine = LEFT_SIDE_MIDDLE;
+int routine = THREE_PIN;
 int colour = RED;
 
 void initialize(){
@@ -19,7 +19,7 @@ void initialize(){
 }
 void on_auton_route_cycle(){
   // if last option
-  if(routine == SKILLS){
+  if(routine == THREE_PIN){
     // go back to first option
     routine = LEFT_SIDE;
   }else{
@@ -41,6 +41,8 @@ void on_auton_route_cycle(){
     route_name = "solo awp";
   }else if(routine == SKILLS){
     route_name = "Skills";
+  }else if(routine == THREE_PIN){
+    route_name = "Three pin";
   }
   // show updated option on lcd
   pros::lcd::print(1, "Auton Route: %s", route_name);
@@ -68,6 +70,8 @@ void competition_initialize(){
     route_name = "solo awp";
   }else if(routine == SKILLS){
     route_name = "Skills";
+  }else if(routine == THREE_PIN){
+    route_name = "Three pin";
   }
   pros::lcd::print(1, "Auton Route: %s", route_name);
   pros::lcd::print(0, "Autonomous Selector");  

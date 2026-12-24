@@ -38,6 +38,7 @@
 
 /**
  * You should add more #includes here
+
  */
 //#include "okapi/api.hpp"
 
@@ -59,6 +60,7 @@
  * button press in opcontrol() for testing purposes).
  */
 #ifdef __cplusplus
+//#include <cmath>
 extern "C" {
 #endif
 void autonomous(void);

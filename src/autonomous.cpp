@@ -14,6 +14,7 @@
 #include "./auton/right_side.h"
 #include "./auton/sawp.h"
 #include "./auton/skills.h"
+#include "./auton/threePin.h"
 
 void screen() {
 	// loop forever
@@ -32,11 +33,11 @@ void screen() {
 }
 void update_subsystems() {
 	// check if bot is in autonomous phase
-	while(pros::competition::is_autonomous()){
-		Arm::arm_pid();
-		pros::delay(5);
-		Autonomous::moveToGoal(true);
-	}
+	// while(pros::competition::is_autonomous()){
+	// 	Arm::arm_pid();
+	// 	pros::delay(5);
+	// 	Autonomous::moveToGoal(true);
+	// }
 }
 
 // automatically run by PROS when comp switch sent to autonomous
@@ -61,5 +62,7 @@ void autonomous() {
 	}else if(route == NO_ROUTE){
 	}else if(route == RIGHT_SIDE){
 		right_side();
+	} else if (route==THREE_PIN){
+		threePin();
 	}
 }

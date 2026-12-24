@@ -37,6 +37,7 @@
 #define SOLO_AWP 4
 #define SKILLS 5
 #define NO_ROUTE 6
+#define THREE_PIN 7
 
 //arm states (CHANGE DEGREES)
 #define ARM_0 135
