@@ -7,37 +7,37 @@ p5
 p7
 */
 // defines ports, with negative value if reversed
-#define INTAKE_MOTOR 11
-#define ARM_MOTOR -18
+#define INTAKE_MOTOR 99
+#define ARM_MOTOR 99
 #define LIFT_MOTOR 5 // 11W Motor
 #define LIFT_MOTOR_2 -1 // 11W Motor - HAS WIRING ISSUE
-#define BAR_MOTOR 20 // change later
-#define CLAW_MOTOR 4
+#define BAR_MOTOR 99 // change later
+#define CLAW_MOTOR 11
 
 // define drivetrain motors - WHEN VIEWED FROM BEHIND
-#define LEFT_FRONT_MOTOR - 9
-#define LEFT_BACK_MOTOR  -8
-#define LEFT_TOP_BACK_MOTOR  -10
+#define LEFT_FRONT_MOTOR - 12
+#define LEFT_BACK_MOTOR  -11
+#define LEFT_TOP_BACK_MOTOR  -13
 
-#define RIGHT_FRONT_MOTOR  2
-#define RIGHT_BACK_MOTOR 4
+#define RIGHT_FRONT_MOTOR  17
+#define RIGHT_BACK_MOTOR 15
 #define RIGHT_TOP_BACK_MOTOR 3
 
 // pistons 'A' = 1
-#define MATCHLOADER 3
-#define WING 8
-#define HOOD 4
-#define DOUBLEPARK 5
+#define MATCHLOADER 99
+#define WING 99
+#define HOOD 99
+#define DOUBLEPARK 99
 //#define CLAW 'B'  // change later
 
 // define sensors
-#define INERTIAL 16
-#define MATCHLOADER_SENSOR 13
-#define HORIZONTAL_WHEEL 14
+#define INERTIAL 2
+#define MATCHLOADER_SENSOR 99
+#define HORIZONTAL_WHEEL 19
 #define ARM_SENSOR 99
-#define AI_SENSOR 2
-#define VERTICAL_WHEEL 3
-#define DISTANCE 7
+#define AI_SENSOR 99
+#define VERTICAL_WHEEL 20
+#define DISTANCE 99
 
 //sensors: colour sensor, inertial sensor, auton selector?
 

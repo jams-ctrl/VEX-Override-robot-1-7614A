@@ -25,12 +25,12 @@ namespace Claw{
       claw_state = FWD;
       // set motor velocity
       claw_motor.move_velocity(150);
-      pros::delay(1000);
-      claw_motor.move_velocity(0);
     } else if (state == REV){
       claw_state = REV;
       // set motor velocity
       claw_motor.move_velocity(-150);
+      pros::delay(1000);
+      set(OFF);
     } else{
       claw_state = OFF;
       // set motor velocity
