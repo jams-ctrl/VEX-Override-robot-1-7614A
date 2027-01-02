@@ -60,7 +60,8 @@
  * button press in opcontrol() for testing purposes).
  */
 #ifdef __cplusplus
-//#include <cmath>
+// #include <cmath>
+// #include <math.h>
 extern "C" {
 #endif
 void autonomous(void);

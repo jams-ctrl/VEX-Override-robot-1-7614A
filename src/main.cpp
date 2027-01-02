@@ -24,6 +24,7 @@ void opcontrol(){
   while(true){
     //Arm::arm_pid();
     //Intake::update_intake();
+    Claw::update();
     int throttle = master.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
     int turn = master.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
 

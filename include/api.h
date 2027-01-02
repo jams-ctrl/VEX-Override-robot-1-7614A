@@ -27,7 +27,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
-#else /* (not) __cplusplus */
+#else  /* not __cplusplus */
 #include <errno.h>
 #include <math.h>
 #include <stdbool.h>

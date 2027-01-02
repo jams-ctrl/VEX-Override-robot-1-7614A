@@ -33,6 +33,13 @@ namespace Lift{
   int get(){
     return lift_state;
   }
+  void slight_up(){
+    lift_motor.move_velocity(-50);
+    lift_motor_2.move_velocity(-50);
+    pros::delay(100); // slight delay to allow the motors to move slightly up
+    lift_motor.move_velocity(0);
+    lift_motor_2.move_velocity(0);
+  }
 }
 // lift_motor.tare_position();
 // if (lift_state){

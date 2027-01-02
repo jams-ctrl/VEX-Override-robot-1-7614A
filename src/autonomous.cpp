@@ -15,6 +15,7 @@
 #include "./auton/sawp.h"
 #include "./auton/skills.h"
 #include "./auton/threePin.h"
+#include "./subsystems/claw.h"
 
 void screen() {
 	// loop forever
@@ -24,8 +25,10 @@ void screen() {
 			lemlib::Pose pose = chassis.getPose();
 			printf("X: %f, Y: %f, Theta: %f\n", pose.x, pose.y, pose.theta);
 			pros::lcd::print(1, "X: %f, Y: %f, Theta: %f\n", pose.x, pose.y, pose.theta);
-			pros::lcd::print(3, "currDraw:%d",claw_motor.get_current_draw());
+			pros::lcd::print(3, "Claw:%d",Claw::get());
 			pros::lcd::print (5, "vel:%f",claw_motor.get_actual_velocity());
+			int32_t dist_mm = distance.get(); 
+			pros::lcd::print(7, "Distance: %d mm", dist_mm);
 			//pros::lcd::print (7, "imotor:%d",intake_motor.get_position());
 			pros::delay(100);
 		}

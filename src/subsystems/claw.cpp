@@ -4,10 +4,12 @@
 #include "globals.h"
 #include "pros/device.hpp"
 #include "pros/rtos.hpp"
+#include "./subsystems/lift.h"
 
 namespace Claw{
   int claw_state = OFF;
   bool detect = false;
+  bool away = false;
   int store;
   // toggle claw 
   void toggle(){
@@ -23,17 +25,12 @@ namespace Claw{
     //claw_motor.set_brake_mode(pros::motor_brake_mode_e_t::E_MOTOR_BRAKE_COAST);
     if(state == FWD){
       claw_state = FWD;
-      // set motor velocity
       claw_motor.move_velocity(150);
     } else if (state == REV){
       claw_state = REV;
-      // set motor velocity
       claw_motor.move_velocity(-150);
-      pros::delay(1000);
-      set(OFF);
     } else{
       claw_state = OFF;
-      // set motor velocity
       claw_motor.move_velocity(0);
     }
   }
@@ -41,14 +38,17 @@ namespace Claw{
     return claw_state;
   }
   void update(){
-    // pros::delay(10);
-    // while(detect){
-    //   if(abs(claw_motor.get_actual_velocity())<=10){
-    //     pros::delay(300);
-    //     claw_motor.move_velocity(0);
-    //     detect = false;
-    //   }
-    // }
+    if(distance.get() < 45 && claw_state == FWD){ // example threshold value
+      set(OFF);
+      Lift::slight_up();
+      // claw is now holding an object - this code errors
+      away = true;
+    }
+    else if (away && distance.get() > 1000 && claw_state == REV)
+    {
+      away = false;
+      set(OFF);
+    }
   }
 }
 

@@ -5,6 +5,7 @@ namespace Lift {
   void set(int state);
   void toggle();
   int get();
+  void slight_up();
 }
 
 #endif

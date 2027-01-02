@@ -15,7 +15,7 @@ void initialize(){
   // set cascade motor break types 
   lift_motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
   lift_motor_2.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
-  // Claw::update();
+  Claw::update();
 }
 void on_auton_route_cycle(){
   // if last option

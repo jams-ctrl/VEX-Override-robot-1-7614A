@@ -12,7 +12,7 @@ p7
 #define LIFT_MOTOR 5 // 11W Motor
 #define LIFT_MOTOR_2 -1 // 11W Motor - HAS WIRING ISSUE
 #define BAR_MOTOR 99 // change later
-#define CLAW_MOTOR 11
+#define CLAW_MOTOR 10
 
 // define drivetrain motors - WHEN VIEWED FROM BEHIND
 #define LEFT_FRONT_MOTOR - 12
@@ -20,7 +20,7 @@ p7
 #define LEFT_TOP_BACK_MOTOR  -13
 
 #define RIGHT_FRONT_MOTOR  17
-#define RIGHT_BACK_MOTOR 15
+#define RIGHT_BACK_MOTOR 16
 #define RIGHT_TOP_BACK_MOTOR 3
 
 // pistons 'A' = 1
@@ -37,7 +37,7 @@ p7
 #define ARM_SENSOR 99
 #define AI_SENSOR 99
 #define VERTICAL_WHEEL 20
-#define DISTANCE 99
+#define DISTANCE 8
 
 //sensors: colour sensor, inertial sensor, auton selector?
 
@@ -45,8 +45,8 @@ pros::Controller master (pros::E_CONTROLLER_MASTER);
 
 //motors
 
-pros::MotorGroup left_motors ({LEFT_FRONT_MOTOR, LEFT_BACK_MOTOR}, pros::MotorGear::blue);
-pros::MotorGroup right_motors ({RIGHT_FRONT_MOTOR, RIGHT_BACK_MOTOR}, pros::MotorGear::blue);
+pros::MotorGroup left_motors ({LEFT_FRONT_MOTOR, LEFT_BACK_MOTOR, LEFT_TOP_BACK_MOTOR}, pros::MotorGear::blue);
+pros::MotorGroup right_motors ({RIGHT_FRONT_MOTOR, RIGHT_BACK_MOTOR, RIGHT_TOP_BACK_MOTOR}, pros::MotorGear::blue);
 pros::Motor intake_motor (INTAKE_MOTOR, pros::MotorGear::blue);
 pros::Motor arm_motor (ARM_MOTOR, pros::MotorGear::red);
 pros::Motor lift_motor (LIFT_MOTOR, pros::MotorGear::green);
@@ -83,8 +83,8 @@ lemlib::ExpoDriveCurve throttle_curve(10, // joystick deadband out of 127
                                      1 // expo curve gain
 );
 lemlib::ExpoDriveCurve turn_curve(10, // joystick deadband out of 127
-                                     5, // minimum output where drivetrain will move out of 127
-                                     1.045 // expo curve gain
+                                    5, // minimum output where drivetrain will move out of 127
+                                    0.75   // lower gain reduces turn sensitivity - old - 1.045
 );
 
 //rotational
